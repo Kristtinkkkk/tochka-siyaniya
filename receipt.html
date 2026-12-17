@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F2ECE3" />
+    <title>Чек подбора — Точка Сияния</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <script defer src="js/products.js"></script>
+    <script defer src="js/recommend.js"></script>
+  </head>
+
+  <body class="receipt-page">
+    <main id="receipt-root"></main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const root = document.getElementById("receipt-root");
+        const S = window.Skincare;
+        const r = new URLSearchParams(window.location.search).get("r");
+        const data = r ? S.decodeShare(r) : null;
+
+        if (!data) {
+          root.innerHTML = `
+            <div style="max-width:26rem;margin:6rem auto;text-align:left;">
+              <h1 class="display-md">Ссылка не читается.</h1>
+              <p style="margin-top:1rem;color:var(--ink-soft);">Проверьте, что она скопирована целиком, или пройдите подбор заново.</p>
+              <a href="index.html#quiz" class="btn-solid" style="margin-top:2rem;">К подбору</a>
+            </div>
+          `;
+          return;
+        }
+
+        const items = data.p.map(S.byId).filter(Boolean);
+        const total = items.reduce((t, p) => t + p.price, 0);
+        const num = data.p.join("").length * 7919 + total;
+        const sens = data.a.sensitive === "yes" ? "да" : data.a.sensitive === "sometimes" ? "иногда" : "нет";
+
+        root.innerHTML = `
+          <div class="receipt-bar no-print">
+            <a href="index.html?r=${encodeURIComponent(r)}#results" class="link-u focus-ring">← На сайт</a>
+            <button type="button" id="btn-print" class="btn-solid">Скачать PDF</button>
+          </div>
+
+          <article class="receipt-card">
+            <header style="text-align:center;">
+              <p style="font-family:var(--font-display);font-size:2rem;font-weight:600;letter-spacing:-0.03em;">Точка Сияния</p>
+              <p class="eyebrow" style="margin-top:0.25rem;">Персональный подбор ухода</p>
+              <p class="mono" style="margin-top:1rem;font-size:0.74rem;color:var(--ink-soft);">
+                № ${num} · ${S.formatDate(data.d)}
+              </p>
+            </header>
+
+            <div class="mono receipt-meta">
+              <div>Кожа: ${S.skinLabel[data.a.skin]}</div>
+              <div>Чувствительность: ${sens}</div>
+              <div>Цели: ${data.a.goals.map((g) => S.goalLabel[g]).join(", ")}</div>
+              <div>Лимит набора: ${S.rub(S.budgetLimit[data.a.budget])}</div>
+            </div>
+
+            <ul class="receipt-items">
+              ${items
+                .map(
+                  (p) => `
+                  <li>
+                    <p class="eyebrow">${S.categoryLabel[p.category]}</p>
+                    <div class="receipt-item-row">
+                      <span>
+                        <strong style="font-weight:500;">${p.brand}</strong> ${p.name}
+                        <span style="color:var(--ink-soft);"> · ${p.volume}</span>
+                      </span>
+                      <span class="mono" style="flex-shrink:0;">${S.rub(p.price)}</span>
+                    </div>
+                  </li>`
+                )
+                .join("")}
+            </ul>
+
+            <div class="receipt-total">
+              <span style="font-family:var(--font-display);font-size:1.55rem;font-weight:600;">Итого</span>
+              <span class="mono" style="font-size:1.4rem;font-weight:500;">${S.rub(total)}</span>
+            </div>
+
+            <p style="margin-top:2rem;font-size:0.74rem;line-height:1.6;color:var(--ink-soft);">
+              Цены актуальны на ${S.formatDate(data.d)} и могут отличаться от текущих в магазинах. Это справочный расчёт, а не кассовый документ.
+            </p>
+          </article>
+        `;
+
+        document.getElementById("btn-print")?.addEventListener("click", () => window.print());
+      });
+    </script>
+  </body>
+</html>

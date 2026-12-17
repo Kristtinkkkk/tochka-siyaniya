@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAF7F2" />
+    <title>Точка Сияния — персональный подбор ухода</title>
+    <meta
+      name="description"
+      content="Четыре вопроса — и готовый ритуал ухода из реальных средств с ценами. Уход, который подходит именно вам."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Локальный Three.js (мгновенная загрузка без CORS и без сервера) -->
+    <script defer src="js/three.min.js"></script>
+    <script defer src="js/products.js"></script>
+    <script defer src="js/recommend.js"></script>
+    <script defer src="js/drop-scene.js"></script>
+    <script defer src="js/particles.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+
+  <body>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Навигация -->
+    <header class="site-header">
+      <nav id="site-nav" class="site-nav glass" aria-label="Основная навигация">
+        <a href="#top" class="nav-brand focus-ring">Точка&nbsp;Сияния</a>
+        <ul class="nav-links">
+          <li><a href="#problem" class="nav-link focus-ring" data-section="problem">Зачем</a></li>
+          <li><a href="#quiz" class="nav-link focus-ring" data-section="quiz">Подбор</a></li>
+          <li><a href="#knowledge" class="nav-link focus-ring" data-section="knowledge">База знаний</a></li>
+        </ul>
+        <a href="#quiz" class="nav-cta focus-ring">Подобрать</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Герой с 3D-каплей из прозрачного розового стекла -->
+      <section id="top" class="hero">
+        <div class="hero-sticky">
+          <div id="drop-stage" class="drop-stage" aria-hidden="true">
+            <div class="drop-fallback"></div>
+          </div>
+
+          <div id="hero-first" class="hero-first">
+            <div class="container">
+              <div class="hero-copy">
+                <p class="eyebrow hero-stagger" data-delay="0" style="margin-bottom: 1.15rem">
+                  Персональный подбор ухода
+                </p>
+                <h1 class="display-xl hero-stagger" data-delay="1">
+                  Точка
+                  <br />
+                  <span class="italic-accent">Сияния</span>
+                </h1>
+                <p class="hero-sub hero-stagger" data-delay="2">
+                  Уход, который подходит именно вам.
+                </p>
+                <div class="hero-actions hero-stagger" data-delay="3">
+                  <a href="#quiz" class="btn-glass glass pulse-soft focus-ring">
+                    Подобрать уход
+                    <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true">
+                      <path
+                        d="M1 5h16M13 1l4 4-4 4"
+                        stroke="currentColor"
+                        stroke-width="1.25"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                  <span class="hero-meta">4 вопроса · около 2 минут</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="hero-second" class="hero-second">
+            <div class="container">
+              <div class="hero-second-inner">
+                <p class="eyebrow" style="margin-bottom: 1rem">Что внутри</p>
+                <p class="display-sm">
+                  Не ещё одна баночка на полку, а&nbsp;четыре средства, которые работают вместе.
+                </p>
+                <div class="hero-pills" aria-hidden="true">
+                  <span class="hero-pill">01 · Очищение</span>
+                  <span class="hero-pill">02 · Сыворотка</span>
+                  <span class="hero-pill">03 · Крем</span>
+                  <span class="hero-pill">04 · SPF</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="scroll-cue" class="scroll-cue" aria-hidden="true">
+            <span>Листайте</span>
+            <span class="scroll-cue-line"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Проблема: Хаос → Порядок -->
+      <section id="problem" class="problem on-dark">
+        <div class="container">
+          <div class="problem-head">
+            <div>
+              <p class="eyebrow reveal" style="margin-bottom: 1.35rem">Проблема</p>
+              <h2 class="display reveal" data-delay="1">
+                Полки ломятся от баночек.
+                <br />
+                <span class="italic-accent">А кожа всё равно недовольна.</span>
+              </h2>
+            </div>
+            <p class="problem-lead reveal" data-delay="2">
+              Десять средств, купленных по отзывам, не складываются в уход. Кислоты спорят с ретинолом, увлажнение
+              дублируется, а действительно нужного — нет. Нужен не ещё один тюбик, а короткий список, составленный
+              под вашу кожу.
+            </p>
+          </div>
+
+          <div class="problem-grid">
+            <!-- Хаос с интерактивными частицами -->
+            <div
+              id="chaos-card"
+              class="chaos-card focus-ring reveal"
+              role="button"
+              tabindex="0"
+              aria-pressed="false"
+              aria-label="Рассыпать хаос на частицы"
+            >
+              <img
+                src="images/chaos.jpg"
+                alt="Переполненная полка с десятками разных флаконов и тюбиков"
+                class="chaos-img"
+                loading="lazy"
+              />
+              <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
+              <div class="chaos-footer">
+                <span class="eyebrow" style="color: var(--paper); opacity: 0.85">Сейчас</span>
+                <span id="chaos-badge" class="chaos-badge glass glass-dark">Наведите, чтобы рассыпать</span>
+              </div>
+            </div>
+
+            <!-- Порядок -->
+            <div class="order-col reveal" data-delay="1">
+              <div class="order-frame">
+                <img
+                  src="images/order.jpg"
+                  alt="Четыре средства базового ухода на каменной подставке"
+                  class="order-img"
+                  loading="lazy"
+                />
+              </div>
+              <ul class="steps-list">
+                <li class="step-row">
+                  <span class="mono step-num">01</span>
+                  <span>
+                    <span class="step-title">Очищение</span>
+                    <span class="step-desc">мягко, без стянутости</span>
+                  </span>
+                </li>
+                <li class="step-row">
+                  <span class="mono step-num">02</span>
+                  <span>
+                    <span class="step-title">Сыворотка</span>
+                    <span class="step-desc">одна, под вашу цель</span>
+                  </span>
+                </li>
+                <li class="step-row">
+                  <span class="mono step-num">03</span>
+                  <span>
+                    <span class="step-title">Крем</span>
+                    <span class="step-desc">по типу кожи</span>
+                  </span>
+                </li>
+                <li class="step-row">
+                  <span class="mono step-num">04</span>
+                  <span>
+                    <span class="step-title">SPF</span>
+                    <span class="step-desc">каждое утро</span>
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Интерактивный подбор ухода -->
+      <section id="quiz" class="quiz-section" aria-label="Подбор ухода">
+        <div class="container">
+          <div class="quiz-topbar">
+            <p id="quiz-step-label" class="eyebrow"><span class="mono">01</span> / 04 · Тип кожи</p>
+            <div style="display: flex; align-items: center; gap: 1.5rem">
+              <div id="quiz-dots" class="quiz-dots" aria-label="Шаги подбора"></div>
+              <button
+                type="button"
+                id="quiz-back"
+                class="focus-ring link-u"
+                style="font-size: 0.86rem; color: var(--ink-soft)"
+                hidden
+              >
+                ← Назад
+              </button>
+            </div>
+          </div>
+
+          <div id="quiz-stage" class="quiz-stage"></div>
+        </div>
+
+        <div class="quiz-progress-bar" aria-hidden="true">
+          <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+        </div>
+      </section>
+
+      <!-- Результаты подбора и калькулятор -->
+      <section id="results" class="results-section" hidden>
+        <div class="container results-inner">
+          <div class="results-head">
+            <div>
+              <p class="eyebrow reveal" style="margin-bottom: 1.1rem">Ваш ритуал</p>
+              <h2 id="results-title" class="display reveal" data-delay="1"></h2>
+            </div>
+            <p id="results-summary" class="results-summary reveal" data-delay="2"></p>
+          </div>
+
+          <!-- Понятная схема применения Утро / Вечер -->
+          <div class="routine-strip reveal" data-delay="1">
+            <div class="routine-card">
+              <div class="routine-card-head">
+                <span class="eyebrow">Утренний ритуал</span>
+                <span class="mono" style="font-size: 0.72rem; color: var(--taupe)">AM</span>
+              </div>
+              <div id="routine-morning" class="routine-steps-inline"></div>
+            </div>
+            <div class="routine-card">
+              <div class="routine-card-head">
+                <span class="eyebrow">Вечерний ритуал</span>
+                <span class="mono" style="font-size: 0.72rem; color: var(--taupe)">PM</span>
+              </div>
+              <div id="routine-evening" class="routine-steps-inline"></div>
+            </div>
+          </div>
+
+          <div id="results-list" class="results-list"></div>
+        </div>
+
+        <!-- Калькулятор стоимости набора -->
+        <div class="calc-band on-dark">
+          <div class="container">
+            <div class="calc-grid">
+              <div class="reveal">
+                <p class="eyebrow">Стоимость набора</p>
+                <p id="calc-total-big" class="mono calc-total-num">0 ₽</p>
+                <p id="calc-savings" class="calc-savings"></p>
+              </div>
+
+              <div class="reveal" data-delay="1">
+                <ul id="calc-rows" class="calc-rows"></ul>
+
+                <div class="calc-actions">
+                  <button type="button" id="btn-save-result" class="btn-glass glass glass-dark focus-ring">
+                    Сохранить результат
+                  </button>
+                  <span style="font-size: 0.82rem; color: var(--sand)">ссылка с параметрами + печатный чек (PDF)</span>
+                </div>
+
+                <div id="share-panel" class="share-panel" hidden>
+                  <label for="share-link-input" class="eyebrow">Ваша ссылка</label>
+                  <div class="share-row">
+                    <input id="share-link-input" type="text" readonly class="mono share-input focus-ring" />
+                    <button type="button" id="btn-copy-link" class="btn-solid btn-rose focus-ring">Копировать</button>
+                  </div>
+                  <a
+                    id="share-receipt-link"
+                    href="receipt.html"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="share-receipt-link link-u focus-ring"
+                  >
+                    Открыть чек и сохранить как PDF →
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <p class="calc-disclaimer">
+              Цены и ассортимент сверены по каталогу «Золотое Яблоко» (goldapple.ru) на <span id="catalog-date" class="mono"></span>.
+              Итоговая стоимость на сайте магазина может отличаться с учётом региона, акций и карты лояльности.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- База знаний -->
+      <section id="knowledge" class="knowledge">
+        <div class="container">
+          <div class="knowledge-grid">
+            <div class="reveal">
+              <p class="eyebrow" style="margin-bottom: 1.15rem">База знаний</p>
+              <h2 class="display-md">Коротко о том, что обычно упускают.</h2>
+            </div>
+
+            <ul>
+              <li class="kb-item is-open reveal">
+                <h3>
+                  <button type="button" class="kb-trigger focus-ring" aria-expanded="true">
+                    <span class="kb-q">Что такое pH кожи</span>
+                    <span class="kb-plus" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="kb-panel">
+                  <div class="kb-panel-inner">
+                    <p class="kb-answer">
+                      Здоровая кожа слегка кислая — около 4,7–5,5. Эта кислая плёнка защищает от бактерий и удерживает
+                      влагу. Щелочные мыла и скрабы сдвигают pH, и кожа неделю восстанавливается: появляются стянутость
+                      и жирный блеск одновременно. Ищите на упаковке «pH-balanced» или мягкие гелевые очищающие средства.
+                    </p>
+                  </div>
+                </div>
+              </li>
+
+              <li class="kb-item reveal" data-delay="1">
+                <h3>
+                  <button type="button" class="kb-trigger focus-ring" aria-expanded="false">
+                    <span class="kb-q">Как сочетать ретинол и витамин C</span>
+                    <span class="kb-plus" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="kb-panel">
+                  <div class="kb-panel-inner">
+                    <p class="kb-answer">
+                      Проще всего разделить их по времени: витамин C — утром, под SPF, ретинол — вечером. Так вы не
+                      нагружаете кожу двумя активами сразу и не теряете в эффективности. Ретинол вводите постепенно: два
+                      вечера в неделю, затем три, и обязательно с кремом после.
+                    </p>
+                  </div>
+                </div>
+              </li>
+
+              <li class="kb-item reveal" data-delay="2">
+                <h3>
+                  <button type="button" class="kb-trigger focus-ring" aria-expanded="false">
+                    <span class="kb-q">Сколько средств нужно на самом деле</span>
+                    <span class="kb-plus" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="kb-panel">
+                  <div class="kb-panel-inner">
+                    <p class="kb-answer">
+                      Для большинства людей хватает четырёх шагов: очищение, одна активная сыворотка под вашу цель, крем
+                      и SPF утром. Всё остальное — дополнение. Чем меньше средств, тем легче понять, что именно работает,
+                      а что вызывает реакцию.
+                    </p>
+                  </div>
+                </div>
+              </li>
+
+              <li class="kb-item reveal" data-delay="3">
+                <h3>
+                  <button type="button" class="kb-trigger focus-ring" aria-expanded="false">
+                    <span class="kb-q">Как проверить новое средство</span>
+                    <span class="kb-plus" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="kb-panel">
+                  <div class="kb-panel-inner">
+                    <p class="kb-answer">
+                      Нанесите небольшое количество на внутреннюю сторону запястья или за ухо на 24–48 часов. Если
+                      появились покраснение, зуд или шелушение — средство не ваше. Новые активы вводите по одному, с
+                      паузой в две недели.
+                    </p>
+                  </div>
+                </div>
+              </li>
+
+              <li class="kb-item reveal" data-delay="4">
+                <h3>
+                  <button type="button" class="kb-trigger focus-ring" aria-expanded="false">
+                    <span class="kb-q">Нужен ли SPF зимой и в городе</span>
+                    <span class="kb-plus" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="kb-panel">
+                  <div class="kb-panel-inner">
+                    <p class="kb-answer">
+                      Да. UVA-лучи проходят через облака и стекло и именно они отвечают за фотостарение. Если вы ничего
+                      не меняете в уходе, кроме ежедневного SPF, это уже самый значимый шаг против морщин и пигментации.
+                    </p>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="site-footer on-dark">
+      <div class="container">
+        <div class="footer-grid">
+          <p class="footer-brand">Точка Сияния</p>
+          <p class="footer-note">
+            Подбор не заменяет консультацию дерматолога. Цены — справочные, актуальность указана рядом с расчётом.
+          </p>
+          <div class="footer-links">
+            <a href="#quiz" class="link-u focus-ring">Подбор ухода</a>
+            <a href="#knowledge" class="link-u focus-ring">База знаний</a>
+            <a href="#top" class="link-u focus-ring">Наверх ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
